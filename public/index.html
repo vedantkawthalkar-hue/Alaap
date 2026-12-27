@@ -317,6 +317,6 @@ if(ob===5){if(ask!==2&&T>obT){hit=demo.filter(d=>d.k==='w');ask=2;th=tl=rn=0;hp=
 if(g){if(F>0&&(S>0||feed)){g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,mt.t);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,mk);run('ADV',dye[1].f,EW,EH,{D:dye[0].t,M:mt.t,R:[EW,EH],dt,T:T*calm,S:ez(S)*calm,J:seedJ,Q:on?.13:.012});dye.reverse()}run('SHOW',null,gc.width,gc.height,{D:dye[0].t,R:[gc.width,gc.height],E:[EW,EH],V:[vs,oy],T,Z:ez(Z),F})}
 drawPen(pen.x,pen.y,pen.a*pen.l);drawPen(tp.x,tp.y,tp.a)};
 Promise.race([document.fonts.load('40px Wob'),new Promise(r=>setTimeout(r,2500))]).catch(()=>{}).then(()=>{last=performance.now();requestAnimationFrame(frame)});
-wear();let seen=0;try{seen=localStorage.getItem('ink-seen')}catch(e){}seen?home():go(1);if(!g)hint('Tap the astronaut and talk','The ink needs WebGL, which is off in this browser.');
+wear();let seen=0;try{seen=localStorage.getItem('ink-seen')}catch(e){}if(!seen){vs=.68;kb=1}seen?home():go(1);if(!g)hint('Tap the astronaut and talk','The ink needs WebGL, which is off in this browser.');
 }
 </script></body></html>
