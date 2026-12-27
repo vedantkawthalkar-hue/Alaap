@@ -7,7 +7,7 @@ h='''<meta name="description" content="A voice diary. You talk about your day, a
 <meta name="theme-color" content="#050d18"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alaap"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex">
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))</script>'''
 assert s.count('<!--HEAD-->')==1
-s=s.replace('<!--HEAD-->',h);open(D+'/index.html','w').write(s);shutil.copy('mus/music2.mp3',D+'/music.mp3')
+s=s.replace('<!--HEAD-->',h);open(D+'/index.html','w').write(s)
 open('art.html','w').write(open('pub.html').read().replace('<!--HEAD-->',''))
 json.dump({"name":"Alaap","short_name":"Alaap","description":"A voice diary where every entry becomes a shape of its own.","start_url":"/","scope":"/","id":"/","display":"standalone","orientation":"portrait","background_color":"#050d18","theme_color":"#050d18","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'/manifest.webmanifest','w'),indent=1)
 open(D+'/sw.js','w').write('''// Opens the app even with no internet. The newest version always wins when there is a connection.
