@@ -11,7 +11,7 @@ s=s.replace('<!--HEAD-->',h);open(D+'/index.html','w').write(s);shutil.copy('sba
 open('art.html','w').write(open('pub.html').read().replace('<!--HEAD-->',''))
 json.dump({"name":"Alaap","short_name":"Alaap","description":"A voice diary where every entry becomes a shape of its own.","start_url":"/","scope":"/","id":"/","display":"standalone","orientation":"portrait","background_color":"#050d18","theme_color":"#050d18","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"/icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},open(D+'/manifest.webmanifest','w'),indent=1)
 open(D+'/sw.js','w').write('''// Opens the app even with no internet. The newest version always wins when there is a connection.
-const C='alaap-6',CORE=['/','/auth.js','/manifest.webmanifest','/icon-192.png'];
+const C='alaap-7',CORE=['/','/auth.js','/manifest.webmanifest','/icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('alaap-song')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||u.pathname.endsWith('.mp3'))return;

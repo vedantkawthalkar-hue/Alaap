@@ -1,5 +1,5 @@
 // Opens the app even with no internet. The newest version always wins when there is a connection.
-const C='alaap-6',CORE=['/','/auth.js','/manifest.webmanifest','/icon-192.png'];
+const C='alaap-7',CORE=['/','/auth.js','/manifest.webmanifest','/icon-192.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).catch(()=>{}))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('alaap-song')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin||r.headers.has('range')||u.pathname.endsWith('.mp3'))return;
