@@ -174,9 +174,9 @@ c.strokeStyle=`rgb(${[0,1,2].map(j=>mix(mix([255,206,128][j],mix(q[j],1,.35)*255
 let ac,wa,vol=60,was=60;try{const v=localStorage.getItem('ink-vol');vol=v!==null?Math.max(0,Math.min(100,+v||0)):localStorage.getItem('ink-sound')==='0'?0:60}catch(e){}if(vol)was=vol;let mOn=vol?1:0;
 const audio=()=>{if(ac)return ac;ac=new(window.AudioContext||webkitAudioContext)();const sr=ac.sampleRate,b=ac.createBuffer(1,sr*4,sr),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),fl=ac.createBiquadFilter();wa=ac.createGain();s.buffer=b;s.loop=true;fl.type='lowpass';fl.frequency.value=240;wa.gain.value=0;s.connect(fl).connect(wa).connect(ac.destination);s.start();return ac};
 let mu=0,tv=0,hush=0,song1='';const tune=new Audio();tune.loop=true;tune.preload='auto';tune.volume=0;
-/*SONG*/const SONG='music.mp3';/*S*/let mg=null,again=0;const wire=()=>{try{audio();ac.resume();if(!mg){mg=ac.createGain();mg.gain.value=0;ac.createMediaElementSource(tune).connect(mg).connect(ac.destination);tune.volume=1}}catch(e){}};if(SONG){song1='on';tune.src=SONG}try{indexedDB.deleteDatabase('ink-music')}catch(e){}
+/*SONG*/const SONG='music.mp3';/*S*/let mg=null,again=0;const wire=()=>{try{audio();ac.resume();if(!mg){mg=ac.createGain();mg.gain.value=0;ac.createMediaElementSource(tune).connect(mg).connect(ac.destination);tune.volume=1}}catch(e){}};if(SONG)song1='on';try{indexedDB.deleteDatabase('ink-music')}catch(e){}
 const play=v=>{mu=v;clearTimeout(hush);if(v&&song1&&mOn){wire();if(tune.paused)tune.play().catch(()=>{})}},quieten=()=>{};
-const music=dt=>{const g1=mu&&mOn&&song1&&!document.hidden?Math.pow(vol/100,1.5)*(on&&!fake?.38:1):0;tv+=(g1-tv)*(1-Math.exp(-dt*($('vp').classList.contains('off')?g1>tv?.9:1.5:9)));if(song1){{const V=Math.max(0,Math.min(1,tv));if(mg)mg.gain.value=V;else tune.volume=V}if(g1&&mg&&tune.paused&&!rec&&T>again){again=T+3;tune.play().catch(()=>{})}if((!mu||!mOn)&&tv<.004&&!tune.paused)tune.pause()}};
+const music=dt=>{const g1=mu&&mOn&&song1&&!document.hidden?Math.pow(vol/100,1.5)*(on&&!fake?.38:1):0;tv+=(g1-tv)*(1-Math.exp(-dt*($('vp').classList.contains('off')?g1>tv?(T<9?7:.9):1.5:9)));if(song1){{const V=Math.max(0,Math.min(1,tv));if(mg)mg.gain.value=V;else tune.volume=V}if(g1&&mg&&tune.paused&&!rec&&T>again){again=T+3;tune.play().catch(()=>{})}if((!mu||!mOn)&&tv<.004&&!tune.paused)tune.pause()}};
 const water=on=>{try{if(!ac&&!on)return;audio();if(on&&!document.hidden)ac.resume();wa.gain.setTargetAtTime(on&&mOn?.045*Math.min(1.3,vol/60):0,ac.currentTime,1.2)}catch(e){}};
 // ---------- listening and writing
 let on=0,rec=null,want=[],put=0,ink=[],cur=null,px=0,row=0,pen={x:0,y:0,a:0,l:0,up:0},tp={x:0,y:0,a:0},said='',fake=0,tone=0,S=0,T=0,Z=0,F=0,zt=0,done=0,seedJ=1,since=0,open=null,hold=0;
@@ -273,7 +273,11 @@ const setVol=v=>{vol=Math.round(v);if(vol)was=vol;mOn=vol?1:0;keep('ink-vol',vol
 mz();$('mz').onclick=()=>vpOpen($('vp').classList.contains('off'));$('vr').oninput=e=>setVol(+e.target.value);$('vm').onclick=()=>setVol(mOn?0:was);
 addEventListener('pointerdown',e=>{if(!$('vp').classList.contains('off')&&!e.target.closest('#vp,#mz')){vpOpen(0);if(e.target.closest('#tap'))eat=1}},true);addEventListener('keydown',e=>{if(e.key==='Escape')vpOpen(0)});let eat=0;
 // browsers only allow music after the first touch, so it starts there and then stays on
-for(const k of['pointerup','keydown'])addEventListener(k,()=>play(1),{once:true});
+// The song starts at a different phrase each time. An installed app may play at once; a browser tab has to wait for the first touch.
+const CUES=[.35,6.95,11.45,24.1,37.15,45.2,52.95,57.85,63.5,68.85,76.2,81.45,91,96.05,101.1,108.1,112.9,121.2];
+if(SONG){let c=0;do c=Math.random()*CUES.length|0;while(String(c)===had('ink-cue'));keep('ink-cue',c);tune.addEventListener('loadedmetadata',()=>{try{tune.currentTime=CUES[c]}catch(e){}},{once:true});
+(async()=>{let u=SONG;if(SONG==='music.mp3'&&/^http/.test(location.protocol))try{const k=await caches.open('alaap-song-1'),h=await k.match('/music.mp3');if(h)u=URL.createObjectURL(await h.blob());else setTimeout(()=>fetch('/music.mp3').then(r=>r.status===200&&k.put('/music.mp3',r)).catch(()=>{}),7000)}catch(e){}tune.src=u;play(1)})()}
+const TK=['pointerdown','pointerup','touchend','click','keydown'],wake=()=>{play(1);if(ac&&ac.state==='running'&&!tune.paused)for(const k of TK)removeEventListener(k,wake,true)};for(const k of TK)addEventListener(k,wake,true);
 $('end').onclick=()=>{if(on&&!ob)stop()};
 const chips=(id,list,cur2,f)=>{$(id).replaceChildren();list.forEach(([t,v])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',v===cur2());b.onclick=()=>{f(v);[...$(id).children].forEach((x,i)=>x.setAttribute('aria-pressed',list[i][1]===cur2()))};$(id).append(b)})};
 const closePf=()=>{vis('pf',0);if(!on&&!open&&!ask&&!done)home()};
