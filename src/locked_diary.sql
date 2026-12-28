@@ -1,0 +1,5 @@
+-- Applied on 28 December 2026. Entries reach these tables already locked on the person's device; the key never does.
+-- diary(id, user_id, box)      one locked entry per row
+-- vault(user_id, kid, me)      a fingerprint of the key, and the locked display name
+-- passkeys(user_id, cred, box) the key, locked with a passkey
+-- Row rules: each signed-in person can only reach their own rows. Signed-out visitors can reach nothing.
