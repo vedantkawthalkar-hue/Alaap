@@ -15,7 +15,7 @@ export async function POST(req) {
   try {
     const raw = await req.text(); if (raw.length > 80000) return no(413, 'question');
     const b = JSON.parse(raw), one = (t, n) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
-    q = one(b.q, 300); now = one(b.now, 60); lines = (Array.isArray(b.lines) ? b.lines : []).slice(-500).map(t => one(t, 1600)).filter(Boolean);
+    q = one(b.q, 300); now = one(b.now, 60); lines = (Array.isArray(b.lines) ? b.lines : []).slice(-500).map(t => one(t, 4200)).filter(Boolean);
   } catch { return no(400, 'question'); }
   if (!q) return no(400, 'question');
   if (lines.length < 2) return no(422, 'few');
